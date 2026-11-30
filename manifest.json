@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube No Shorts",
+  "version": "1.0.0",
+  "description": "Hides YouTube Shorts everywhere and opens Shorts links in the normal video player.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_title": "YouTube No Shorts"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://m.youtube.com/*"],
+      "css": ["hide-shorts.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
